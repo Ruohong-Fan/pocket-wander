@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口袋慢游｜单人旅行漫画</title>
+<style>
+:root{--ink:#25212d;--paper:#fff9e9;--pink:#f79ca8;--yellow:#ffd866;--sky:#9dd9d2}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;background-color:#f7c7a7;background-image:radial-gradient(#d7967e 1px,transparent 1px);background-size:9px 9px}
+button{font:inherit;color:inherit;cursor:pointer} button:focus-visible{outline:4px solid #547be6;outline-offset:3px} button:disabled{opacity:.42;cursor:not-allowed}
+.page{max-width:1180px;margin:auto;padding:24px 22px 36px} .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px} .logo{width:54px;height:54px;display:grid;place-items:center;background:var(--yellow);border:3px solid var(--ink);border-radius:50%;box-shadow:4px 4px 0 var(--ink);font-size:25px;transform:rotate(-9deg)}
+h1{font-size:clamp(27px,4vw,45px);line-height:1;margin:0;letter-spacing:.05em;font-weight:1000} .subtitle{font-size:11px;font-weight:900;letter-spacing:.22em;margin-top:6px} .issue{background:var(--ink);color:white;padding:10px 15px;font-size:12px;font-weight:900;letter-spacing:.1em;transform:rotate(2deg)}
+.layout{display:grid;grid-template-columns:1.05fr 1fr;gap:18px} .panel{background:var(--paper);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink)} .art{position:relative;overflow:hidden;min-height:520px;background:#a3dcd2}
+.art:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#173c4633 1px,transparent 1px);background-size:8px 8px;opacity:.5} .art svg{position:absolute;bottom:0;left:0;width:100%;height:82%;filter:drop-shadow(0 1px 0 #25212d)}
+.art-top{position:absolute;z-index:2;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start} .tag{background:var(--ink);color:white;font-size:12px;letter-spacing:.14em;font-weight:900;padding:8px 10px}
+.burst{background:var(--yellow);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:50%;width:88px;height:88px;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:1000;transform:rotate(12deg)}
+.postcard{position:absolute;z-index:2;left:22px;bottom:22px;background:#fff9e9;border:3px solid var(--ink);padding:10px 16px;box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg)} .postcard small{font-size:10px;letter-spacing:.2em;font-weight:900} .postcard strong{display:block;font-size:25px}
+.play{padding:25px;display:flex;flex-direction:column;min-height:520px} .eyebrow{font-weight:900;letter-spacing:.14em;font-size:12px;color:#ed6677} .play h2{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:10px 0}
+.rule{border:0;border-top:3px solid var(--ink);width:100%;margin:15px 0} .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px} .stat{border:2px solid var(--ink);background:white;padding:8px;text-align:center;font-size:12px;font-weight:800} .stat b{display:block;font-size:20px}
+.story{font-size:16px;line-height:1.8;margin:14px 0 18px;min-height:58px} .choices{display:grid;gap:9px;margin-top:auto} .choice,.primary{border:3px solid var(--ink);background:white;text-align:left;padding:12px 14px;box-shadow:3px 3px 0 var(--ink);font-weight:900;transition:transform .12s,box-shadow .12s}
+.choice:hover:not(:disabled),.primary:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)} .choice span{display:block;font-size:12px;font-weight:600;margin-top:3px;color:#625b67} .primary{background:var(--yellow);text-align:center;font-size:17px}
+.foot{margin-top:18px;padding:15px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap} .foot-label{font-size:12px;letter-spacing:.15em;font-weight:900;margin-right:auto} .stamp{width:64px;height:56px;display:grid;place-items:center;text-align:center;background:#fff;border:2px dashed #9e9593;font-size:11px;font-weight:900;color:#a49a96} .stamp.done{background:var(--pink);color:var(--ink);border:2px dashed var(--ink);transform:rotate(-3deg)}
+.hint{font-size:11px;color:#655c60;text-align:right;margin-top:10px} @media(max-width:760px){.page{padding:16px 14px 28px}.layout{grid-template-columns:1fr}.art{min-height:320px}.play{min-height:480px}.issue{display:none}.art svg{height:90%}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>口袋慢游</h1><div class="subtitle">POCKET WANDER · A SOLO COMIC</div></div></div><div class="issue">VOL. 01 / 一个人，也很热闹</div></header>
+<main class="layout">
+<section class="panel art" id="art" aria-label="旅行插画">
+<div class="art-top"><div class="tag" id="sceneTag">YOUR LITTLE JOURNEY</div><div class="burst" id="burst">出发<br>GO!</div></div>
+<svg viewBox="0 0 600 450" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+<circle cx="464" cy="100" r="61" fill="#ffd866" stroke="#25212d" stroke-width="5"/><path d="M0 310 Q100 210 220 310 Q340 170 600 285 L600 450 H0Z" fill="#75a99d" stroke="#25212d" stroke-width="6"/><path d="M0 350 Q160 275 300 355 Q470 270 600 330 V450 H0Z" fill="#e9b685" stroke="#25212d" stroke-width="6"/>
+<path d="M25 94 q18 -22 38 0 q16 -18 34 0 M168 141 q18 -22 38 0 q16 -18 34 0" fill="none" stroke="#25212d" stroke-width="5" stroke-linecap="round"/>
+<path d="M410 294 v-108 M375 186 h75 l20 22 -20 21 h-75z" fill="#fff4d8" stroke="#25212d" stroke-width="6"/><path d="M392 206 h54" stroke="#25212d" stroke-width="5" stroke-dasharray="6 5"/>
+<path d="M250 407 q-20 -54 -12 -105 l-25 -8 q-9 16 -9 43 v49" fill="#f88c8f" stroke="#25212d" stroke-width="6"/><path d="M236 407 l9 -76 34 2 9 74" fill="#44536d" stroke="#25212d" stroke-width="6"/><path d="M219 411 h38 M276 411 h35" stroke="#25212d" stroke-width="9" stroke-linecap="round"/>
+<path d="M232 294 q-10 -35 6 -52 q18 -20 40 -3 q15 16 5 52 l-8 38 h-37z" fill="#ffcc6b" stroke="#25212d" stroke-width="6"/><path d="M240 217 q-2 -28 25 -30 q29 2 27 31 q-3 27 -26 29 q-23 -1 -26 -30z" fill="#ffdbc0" stroke="#25212d" stroke-width="6"/><path d="M239 212 q3 -37 31 -32 q25 3 25 26 q-33 5 -56 6z" fill="#51516a" stroke="#25212d" stroke-width="6"/><path d="M235 205 q31 3 64 -2" fill="none" stroke="#25212d" stroke-width="6" stroke-linecap="round"/><circle cx="278" cy="220" r="3" fill="#25212d"/><path d="M277 232 q7 4 12 -2" fill="none" stroke="#25212d" stroke-width="3"/>
+<path d="M281 262 q16 15 22 39 l29 -14" fill="none" stroke="#25212d" stroke-width="9" stroke-linecap="round"/><path d="M302 300 l30 -13" fill="none" stroke="#ffdbc0" stroke-width="6" stroke-linecap="round"/><path d="M319 278 l15 -8 7 14 -16 8z" fill="#fff9e9" stroke="#25212d" stroke-width="4"/>
+<path d="M75 383 l32 -12 -7 25 M487 365 l30 -21 6 25 M127 234 l8 -14 8 14 -8 14z" fill="none" stroke="#25212d" stroke-width="4"/>
+</svg><div class="postcard"><small>POSTCARD FROM</small><strong id="place">未知的远方</strong></div>
+</section>
+<section class="panel play" aria-live="polite"><div class="eyebrow" id="chapter">READY TO GO?</div><h2 id="heading">把世界装进口袋</h2><div class="stats"><div class="stat">⚡ 体力<b id="energy">5</b></div><div class="stat">◉ 旅费<b id="coins">6</b></div><div class="stat">♥ 回忆<b id="memory">0</b></div></div><hr class="rule"><p class="story" id="story"></p><div class="choices" id="choices"></div><div class="hint">单人游玩 · 无需联网 · 每次路线随机</div></section>
+</main><footer class="panel foot"><div class="foot-label">TRAVEL PASSPORT / 旅行护照</div><div id="stamps" style="display:flex;gap:8px;flex-wrap:wrap"></div></footer>
+</div>
+<script>
+const scenes = [
+{name:'雾港', color:'#a8cedb', icon:'☁', intro:'海雾把码头的钟声折成了两半。一只戴着蓝丝带的猫，正朝旧灯塔走去。', options:[
+['跟着猫走','体力 -2 · 回忆 +2',-2,0,2,'猫带你看见灯塔背面的一整面贝壳墙。你们互相点了点头。'],
+['买一杯海盐汽水','旅费 -2 · 回忆 +2',0,-2,2,'汽水冒着细小的泡泡，老板在杯垫上画了一艘只属于你的船。'],
+['坐在码头发呆','体力 +2 · 旅费 +1 · 回忆 +1',2,1,1,'你捡起一枚被海水磨圆的玻璃，雾也慢慢散了。']]},
+{name:'橘子坡', color:'#ffbf91', icon:'☀', intro:'坡上的橘子树比路牌还多。风一吹，整个小镇像在悄悄鼓掌。', options:[
+['爬上观景坡','体力 -2 · 回忆 +2',-2,0,2,'山顶的夕阳像一片巨大的橘子瓣。你给天空拍了一张歪歪的照片。'],
+['逛果酱小铺','旅费 -2 · 回忆 +2',0,-2,2,'店主递给你一小勺果酱，酸甜的味道刚好装满一个下午。'],
+['在树荫下午睡','体力 +2 · 旅费 +1 · 回忆 +1',2,1,1,'醒来时，帽子旁多了一片叶子，像一封没有署名的信。']]},
+{name:'风铃村', color:'#d8c1e8', icon:'♫', intro:'每一扇门前都挂着不同的风铃。今天，风似乎正在排练一场演出。', options:[
+['沿小巷寻找声音','体力 -2 · 回忆 +2',-2,0,2,'你找到一串旧银匙做成的风铃，它唱得有点走调，却很好听。'],
+['做一枚小风铃','旅费 -2 · 回忆 +2',0,-2,2,'老师傅帮你打了个结。以后每次起风，它都会提醒你这里。'],
+['听风一会儿','体力 +2 · 旅费 +1 · 回忆 +1',2,1,1,'你坐在台阶上，任由一首只有风知道名字的歌经过。']]},
+{name:'星砂湖', color:'#a9b9e8', icon:'✦', intro:'湖面像一张深蓝色的纸，传说夜里会有星星掉下来。', options:[
+['绕湖走到栈桥','体力 -2 · 回忆 +2',-2,0,2,'栈桥尽头没有宝藏，只有满湖的星光。也足够了。'],
+['租一只小船','旅费 -2 · 回忆 +2',0,-2,2,'船轻轻晃动，星星在水里跟着晃。你把这一刻藏进了口袋。'],
+['在湖边守夜','体力 +2 · 旅费 +1 · 回忆 +1',2,1,1,'你裹紧外套，等到第一颗星悄悄亮起。']]},
+{name:'云朵车站', color:'#f6d69b', icon:'☁', intro:'这里的列车总比时刻表慢一点，因为大家都在等云飘过去。', options:[
+['追着云走一段','体力 -2 · 回忆 +2',-2,0,2,'一朵像面包的云领着你穿过草地，最后变成了一只兔子。'],
+['买一张纪念车票','旅费 -2 · 回忆 +2',0,-2,2,'车票上印着「下一站：随心所欲」。检票员认真地盖了章。'],
+['坐等下一班车','体力 +2 · 旅费 +1 · 回忆 +1',2,1,1,'站台的长椅晒得暖暖的。错过一班车也没关系。']]},
+{name:'雨后书街', color:'#aed8c3', icon:'☂', intro:'雨刚停，屋檐滴答。书店把旧书搬到门口，空气里有纸和泥土的味道。', options:[
+['探索街尾的暗门','体力 -2 · 回忆 +2',-2,0,2,'暗门后是一座小小的庭院，石桌上躺着一本没有写完的诗集。'],
+['挑一本旧书','旅费 -2 · 回忆 +2',0,-2,2,'书里夹着陌生人的书签：愿你走得慢一点，也看得多一点。'],
+['借屋檐避一会儿','体力 +2 · 旅费 +1 · 回忆 +1',2,1,1,'你数完了屋檐落下的第十滴水，世界变得清亮起来。']]}
+];
+const $ = id => document.getElementById(id);
+let route=[], step=0, energy=5, coins=6, memory=0, visited=[];
+function stats(){ $('energy').textContent=energy; $('coins').textContent=coins; $('memory').textContent=memory; $('stamps').innerHTML=''; for(let i=0;i<4;i++){const s=document.createElement('div'); s.className='stamp'+(visited[i]?' done':''); s.textContent=visited[i]||'NO. '+(i+1); $('stamps').appendChild(s);} }
+function button(label,cls,fn,detail,disabled=false){const b=document.createElement('button'); b.className=cls; b.type='button'; b.disabled=disabled; b.textContent=label; if(detail){const span=document.createElement('span');span.textContent=detail;b.appendChild(span);} b.addEventListener('click',fn); $('choices').appendChild(b);}
+function start(){route=[...scenes]; for(let i=route.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [route[i],route[j]]=[route[j],route[i]];} route=route.slice(0,4);step=0;energy=5;coins=6;memory=0;visited=[];showScene();}
+function showScene(){const s=route[step]; stats(); $('art').style.backgroundColor=s.color; $('sceneTag').textContent='STOP '+(step+1)+' / 04'; $('burst').textContent=s.icon+'  出发！'; $('place').textContent=s.name; $('chapter').textContent='CHAPTER '+(step+1)+' / 04'; $('heading').textContent='抵达'+s.name; $('story').textContent=s.intro; $('choices').innerHTML=''; s.options.forEach(o=>button(o[0],'choice',()=>choose(o),o[1]+'（体力上限7，旅费上限9）',energy+o[2]<0||coins+o[3]<0));}
+function choose(o){if(energy+o[2]<0||coins+o[3]<0)return; energy=Math.min(7,energy+o[2]); coins=Math.min(9,coins+o[3]); memory+=o[4]; visited.push(route[step].name); stats(); $('chapter').textContent='A LITTLE MOMENT'; $('heading').textContent='这一页，收好了'; $('story').textContent=o[5]+'　护照上多了一枚印章！'; $('burst').textContent='STAMP!'; $('choices').innerHTML=''; button(step===3?'翻到旅程结尾 →':'前往下一站 →','primary',()=>{step++; if(step===4)ending(); else showScene();});}
+function ending(){stats(); $('sceneTag').textContent='THE END / 04'; $('burst').textContent='BON VOYAGE'; $('place').textContent='回家的路'; $('chapter').textContent='YOUR TRAVEL STORY'; $('heading').textContent=memory>=7?'闪闪发光的收藏家':memory>=5?'温柔的漫游者':'慢慢走的观察家'; $('story').textContent=(memory>=7?'你把沿途的惊喜都收进了口袋，连回家的风都亮晶晶的。':memory>=5?'你没有赶路，而是认真听见了每个地方的声音。':'你允许自己停下来。那些安静的时刻，也是旅途的宝藏。')+' 四枚印章，'+memory+'份回忆。下一次，世界还在等你。'; $('choices').innerHTML=''; button('再出发一次 ↻','primary',start);}
+function welcome(){stats(); $('story').textContent='带上少少的旅费和好奇心，独自走过随机的四站。每站选一件事：冒险、花费，或停下来休息。收集印章，写出属于你的结局。'; $('choices').innerHTML=''; button('开始旅行 →','primary',start);}
+welcome();
+</script>
+</body>
+</html>
