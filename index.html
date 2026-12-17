@@ -194,6 +194,24 @@ dialog::backdrop{background:#2b211b69;backdrop-filter:blur(3px)}
 #adjust{margin-bottom:14px}
 #adjust button{flex:1;border:2px solid #754c2e;padding:9px;border-radius:10px;background:#f6e7c6}
 #toast{width:max-content}
+#music{width:auto;border-radius:32px;gap:7px;padding-inline:14px;font-size:15px}
+#music svg{width:27px;height:27px}
+#music[aria-pressed="true"]{background:#ffdb70;box-shadow:var(--shade),inset 0 -4px #efb94d}
+#music[aria-pressed="true"] .muteSlash{display:none}
+#musicState{display:inline-block;border-radius:18px;background:#735442;color:#fff9e0;font-size:13px;line-height:23px;padding:0 6px}
+#music[aria-pressed="true"] #musicState{background:#376044}
+@media(max-width:940px){
+ #music{width:55px;padding-inline:0}
+ #music span,#music b{display:none}
+}
+@media(max-width:760px),(max-height:535px){
+ #music{width:43px}
+ #music svg{width:24px;height:24px}
+}
+@media(max-width:355px){
+ #brand{width:139px}
+ .head{gap:5px}
+}
 </style>
 </head>
 <body>
@@ -225,6 +243,12 @@ M173 22L179 26M171 37L177 40M177 50L171 61M192 20L194 25M185 30H201M192 31Q191 5
 <span><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M15 3L28 2L21 15H31L10 34L13 21H4Z" fill="#ffc431" stroke="#5b371e" stroke-linejoin="round" stroke-width="2.5"/><path d="M17 6L22 6L16 15L10 17Z" fill="#fff690"/></svg><b id="energy">5</b><i>/7</i></span><i class="divider"></i>
 <span><svg viewBox="0 0 34 36" aria-hidden="true"><g transform="rotate(14 17 18)"><ellipse cx="17" cy="19" rx="14" ry="15" stroke="#61351c" fill="#e59024" stroke-width="2.4"/><ellipse cx="16" cy="17" rx="13.5" ry="14.5" stroke="#61351c" fill="#ffda45" stroke-width="2.1"/><ellipse cx="16" cy="17" rx="9.5" ry="10" stroke="#d98421" fill="#ffc735" stroke-width="1.7"/><path d="M16 11L20 17L16 23L12 17Z" fill="#ac511b"/><path d="M8 8L12 5" stroke="#fff7af" stroke-width="3" stroke-linecap="round"/></g></svg><b id="coins">6</b></span><i class="divider"></i>
 <span><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M17 31C11 27 2 21 2 13C2 4 12 2 17 9C22 2 32 4 32 13C32 21 24 27 17 31Z" stroke="#67321e" stroke-width="2.4" fill="#fa735e"/><path d="M6 13Q7 9 10 9" stroke="#ffdcc4" fill="none" stroke-width="3" stroke-linecap="round"/></svg><b id="memory">0</b></span></button>
+<button class="paper round" id="music" aria-label="背景音乐" aria-pressed="false" title="开启背景音乐">
+<svg viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="#73bf99" aria-hidden="true">
+<path d="M12 23V7L27 4V20M12 12L27 9" fill="none"/><path d="M12 7L27 4V9L12 12Z"/>
+<ellipse cx="7.8" cy="24" rx="4.6" ry="3.8" transform="rotate(-18 8 24)"/><ellipse cx="22.8" cy="21" rx="4.6" ry="3.8" transform="rotate(-18 23 21)"/>
+<g class="muteSlash"><path d="M4 4L28 28" stroke="#fff8df" stroke-width="6.5"/><path d="M4 4L28 28" stroke="#983e28" stroke-width="3.3"/></g>
+</svg><span>音乐</span><b id="musicState">关</b></button>
 <button class="paper round" id="sound" title="音效" aria-label="音效" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12H9L16 5V27L9 20H3Z" fill="#f7bb54"/><path id="soundwave" d="M21 13L28 20M28 13L21 20"/></svg></button>
 <button class="paper round" id="help" aria-label="操作说明、设置和重新开始" title="操作说明、设置和重新开始（H）"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2.5" fill="#ffdf97" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H19L20 6L23 7L26 5L30 10L27 14V18L30 21L27 26L22 25L20 26L19 30H13L12 26L9 25L5 27L2 22L5 18V14L2 11L5 6L10 7L12 6Z"/><circle cx="16" cy="16" r="5" fill="#fff8df"/></svg></button>
 </div>
@@ -1853,7 +1877,7 @@ const SAVE='pocket-wander-v2',prefs=matchMedia('(prefers-reduced-motion: reduce)
 function fresh(){
  return {version:2,seed:floor(Math.random()*4294967296),x:0,y:34,dir:'right',steps:0,energy:5,coins:6,memory:0,
   photos:Array(6).fill(0),visited:{},stamps:[],items:Array(18).fill(0),history:[],events:0,quest:0,mail:null,sent:0,deliveries:[],
-  sound:false,reduce:prefs.matches,unread:false}
+  sound:false,music:false,reduce:prefs.matches,unread:false}
 }
 let canSave=true;
 function restore(){
@@ -1867,6 +1891,7 @@ function restore(){
 let s=restore(),changed=true,saveAt=0,mode='',keys=new Set(),joyX=0,joyY=0,pointer=null,lastRegion='',audioCtx,timeout;
 const dlg=$('dialog'),content=$('content'),storyTypes=['小店','河畔','路人','营地','拍照'];
 s.photos??=Array(6).fill(0);
+s.music=s.music===true;
 function save(){
  try{localStorage.setItem(SAVE,JSON.stringify(s));canSave=true;changed=false}
  catch{if(canSave)toast('浏览器无法存档，进度仅在本页保留');canSave=false}
@@ -2078,12 +2103,13 @@ function mapPanel(a=cell(s.x,W),b=cell(s.y,H)){
 }
 function help(){
  const lines=['方向键或 WASD 行走，支持斜向。按住 Shift 奔跑。也能点地面行走，或拖动触屏摇杆。遇水自动乘筏。','靠近气泡，按空格或点「互动」。点气泡也能走去互动。用上下键选择，空格或回车确认，也可按 1、2。已完成的故事可以重读。','按 M 看地图，B 开行囊，H 看说明，Esc 关闭或停止自动行走。送信和旅行心愿可在旗帜里查看。','行走不消耗体力。部分选择需要体力或旅费，可用免费选项补充。第一个故事会解锁送信。多去新地方，收齐 18 种纪念物和 6 枚印章。','遇到相机气泡可以给动物拍照。选择手动取景，就能用左右键慢慢对准。照片保存在行囊的动物相册里。'];
- panel('help','操作与设置','<ul>'+lines.map(t=>'<li>'+t+'</li>').join('')+'</ul><h3>偏好设置</h3><button class="setting" id="motion" aria-pressed="'+s.reduce+'">减少动态效果<b>'+(s.reduce?'已开启':'已关闭')+'</b></button><p class="desc">'+(canSave?'自动保存在当前浏览器。清除网站数据会移除进度。':'当前浏览器无法保存，进度仅在本页保留。')+'</p>'+btn('reset','重新开始')+btn('back','继续旅行','primary'));
+ panel('help','操作与设置','<ul>'+lines.map(t=>'<li>'+t+'</li>').join('')+'</ul><h3>偏好设置</h3><button class="setting" id="musicSetting" aria-pressed="false">背景音乐 · 橘子坡的午后<b></b></button><p class="desc">音符控制配乐，喇叭控制音效。开启配乐后，下次打开游戏时按方向键或轻点地图即可播放。</p><button class="setting" id="motion" aria-pressed="'+s.reduce+'">减少动态效果<b>'+(s.reduce?'已开启':'已关闭')+'</b></button><p class="desc">'+(canSave?'自动保存在当前浏览器。清除网站数据会移除进度。':'当前浏览器无法保存，进度仅在本页保留。')+'</p>'+btn('reset','重新开始')+btn('back','继续旅行','primary'));
+ bind('musicSetting',toggleMusic);musicStatus();
  bind('motion',()=>{s.reduce=!s.reduce;save();help();$('motion').focus()});bind('back',shut);
  bind('reset',()=>{
   panel('reset','重新开始旅行？','<p>会生成新地图，并清除当前的行囊、故事和送信进度。这个操作无法撤销。</p>'+btn('keep','保留原旅程','primary')+btn('confirm','确认重新开始','danger'),'#keep');
   bind('keep',shut);bind('confirm',()=>{
-   s={...fresh(),sound:s.sound,reduce:s.reduce};shut();tiles.clear();phase=0;near=null;
+   s={...fresh(),sound:s.sound,music:s.music,reduce:s.reduce};shut();tiles.clear();phase=0;near=null;
    start();save();toast('新的旅程，从橘子坡开始')
   })
  })
@@ -2226,6 +2252,168 @@ function start(){
 }
 start();requestAnimationFrame(tick);
 if(!canSave)toast('此浏览器无法存档，进度仅在本页保留')
+
+// 原创小曲《橘子坡的午后》。6/8 拍，每小节 1.6 秒，40 小节正好 64 秒。
+// 一次性生成立体声乐段，用音频时钟循环，和地图帧率无关。
+async function renderWanderTheme(ctx){
+ const rate=24000,unit=6400,phrase=[
+  // 和弦、旋律。每格八分音符，小写高八度，- 延音，. 休止，F 为升 F。
+  ['G','......'],['C','....GA'],['G','B--A-G'],['D','A--.DF'],
+  ['G','G-AB-d'],['D/F','A--F-D'],['Em','E-GB-A'],['Bm','F--...'],
+  ['C','E-GA-B'],['G/B','G-D.-G'],['Am','A-GE-D'],['D','F--.DF'],
+  ['G','G-AB-d'],['D/F','A--F-A'],['Em','B-de-d'],['Bm','B--A-.'],
+  ['C','G-EG-A'],['G/B','B-GD-E'],['Am','A-GE-.'],['D','F--A--'],
+  ['C','e--d-c'],['G/B','B--G-A'],['Am','c-BA-G'],['Em','B--...'],
+  ['C','G-Ac-e'],['G/B','d--B-G'],['Am','A--E-G'],['D','F--.DF'],
+  ['G','G-AB-d'],['D/F','A--F-D'],['Em','E-GB-d'],['Bm','B--A-.'],
+  ['C','G-EG-A'],['G/B','B-dB-G'],['Am','A-GE-.'],['D','F--A--'],
+  ['C','G--.EG'],['D','A--G-F'],['G','G-----'],['D','......']
+ ];
+ const chords={G:[43,50,55,59,62],'G/B':[47,50,55,59,62],C:[48,55,60,64,67],D:[38,50,57,62,66],
+  'D/F':[42,50,57,62,66],Em:[40,52,55,59,64],Bm:[47,54,57,62,66],Am:[45,52,55,60,64]};
+ const notes={D:62,E:64,F:66,G:67,A:69,B:71,c:72,d:74,e:76};
+ const size=phrase.length*6*unit,buffer=ctx.createBuffer(2,size,rate);
+ const left=buffer.getChannelData(0),right=buffer.getChannelData(1),random=rng(57833);
+ // 琴弦与木琴用泛音表合成，起音有较亮的拨弦声，余音逐渐变柔。
+ function wave(partials){
+  const wav=new Float32Array(4096);
+  for(let i=0;i<wav.length;i++)for(let j=0;j<partials.length;j++)wav[i]+=partials[j]*sin(TAU*i*(j+1)/4096);
+  return wav
+ }
+ const guitar=wave([.92,.31,.11,.075,.065,.02]),bass=wave([1,.25,.13,.05]),
+  keys=wave([1,.16,.18,.045,.07]),flute=wave([1,.11,.06,.012]),pick=wave([0,.13,.21,.14,.065,.085,.045,.02]);
+ function play(t,pitch,instrument,duration,level,pan){
+  const sustained=instrument===flute,low=instrument===bass;
+  const hz=440*2**((pitch-69)/12),inc=hz*4096/rate,at=round(t*unit);
+  const length=round(unit*duration),attack=rate*(sustained?.062:low?.016:.006);
+  const release=min(length*.4,rate*(sustained?.098:.14));
+  const fade=Math.exp(-(sustained?.42:low?2.35:instrument===guitar?4.05:2.3)/rate);
+  const l=Math.sqrt(1-pan),r=Math.sqrt(1+pan),hitFade=Math.exp(-17/rate);
+  let pos=0,vol=level,hit=low||sustained?0:level;
+  for(let k=0;k<length;k++){
+   const u=floor(pos)&4095;
+   let v=vol*instrument[u]+hit*pick[u];
+   if(instrument===keys)v+=vol*.13*sin(pos*TAU*2.005/4096);
+   if(k<attack)v*=k/attack;
+   if(k>length-release)v*=(length-k)/release;
+   const n=(at+k)%size;
+   left[n]+=v*l;right[n]+=v*r;
+   pos+=sustained?inc*(1+.0024*sin(TAU*4.7*k/rate)):inc;
+   vol*=fade;hit*=hitFade
+  }
+ }
+ function brush(t,level){
+  let prev=0,amp=level;
+  for(let k=0;k<1750;k++){
+   const n=round(t*unit)+k,v=random()-.5;
+   const sample=(v-prev)*amp*min(1,k/100);
+   left[n]+=sample*.72;right[n]+=sample;prev=v;amp*=.9972
+  }
+ }
+ let lastYield=performance.now();
+ for(let m=0;m<phrase.length;m++){
+  const [h,melody]=phrase[m],ch=chords[h],start=6*m,bridge=m>=20&&m<28;
+  const guitarPattern=[[1,2,3,4,3,2],[1,3,4,2,3,2],[1,2,4,3,2,3]][m%3];
+  const feel=m<4||m>=36?.79:1;
+  play(start,ch[0],bass,3.65,.052*feel,0);
+  if(m>=4&&m<36)play(start+3,ch[1],bass,2.1,.027,0);
+  for(let j=0;j<6;j++){
+   const t=start+j+.035*random();
+   if(m!==39||j<4)play(t,ch[guitarPattern[j]],guitar,2.86,(j%3===0?.038:.026)*(.91+.15*random()),-.36);
+   if(m>=12&&m<36&&j%3===1)play(t+.055,ch[2],guitar,1.64,.015,.43);
+   if(m>=4&&m<36&&!bridge)brush(t,j===3?.016:j%3===0?.01:.005);
+   if(!notes[melody[j]])continue;
+   let span=1;while(melody[j+span]==='-')span++;
+   play(t+.016,notes[melody[j]],bridge?flute:keys,bridge?span+.06:span+.82,
+    (bridge?.036:.054)*(j%3===0?1:.83),.12)
+  }
+  if([7,15,23,31,39].includes(m)){
+   play(start+4,ch[3]+12,keys,2.6,.019,.52);
+   play(start+5,ch[2]+12,keys,2.3,.015,.46)
+  }
+  // 低速设备上分批合成，首播期间仍可操作地图。
+  if(performance.now()-lastYield>7){
+   await new Promise(resolve=>setTimeout(resolve,0));lastYield=performance.now()
+  }
+ }
+ // 将短反射声与跨小节的尾音一同折回开头，接缝上没有额外的静音。
+ const l=left.slice(),r=right.slice();
+ for(let n=0;n<size;n++){
+  const a=(size+n-1349)%size,b=(size+n-3081)%size,d=(size+n-6420)%size;
+  left[n]+=.115*r[a]+.054*l[b]+.06*r[d];right[n]+=.073*l[a]+.099*r[b]+.055*l[d]
+ }
+ return buffer
+}
+
+// 背景音乐与提示音共用 AudioContext，各自连接输出。关闭音乐不暂停提示音。
+let themeBuffer,themeTrack,themeOffset=0,musicActivated=false;
+function musicStatus(){
+ const playing=!!themeTrack&&audioCtx?.state==='running',on=s.music;
+ const message=!on?'开启背景音乐':playing?'关闭背景音乐':'背景音乐已开启，点击地图或按方向键开始播放。点此关闭';
+ const control=$('music');
+ control.setAttribute('aria-pressed',String(on));control.title=message;
+ $('musicState').textContent=on?'开':'关';
+ if($('musicSetting')){
+  $('musicSetting').setAttribute('aria-pressed',String(on));
+  $('musicSetting').querySelector('b').textContent=on?'已开启':'已关闭'
+ }
+}
+function stopTheme(){
+ if(!themeTrack)return;
+ const {source,level,origin}=themeTrack,t=audioCtx.currentTime;
+ themeOffset=mod(t-origin,source.buffer.duration);
+ level.gain.cancelScheduledValues(t);
+ level.gain.setTargetAtTime(0,t,.016);
+ source.stop(t+.1);themeTrack=null
+}
+function musicError(){
+ stopTheme();musicActivated=false;s.music=false;save();musicStatus();
+ toast('音乐暂时无法播放，请检查浏览器的声音权限后重试')
+}
+async function startTheme(){
+ if(!s.music||document.hidden||!musicActivated||themeTrack||audioCtx?.state!=='running')return;
+ try{
+  themeBuffer??=renderWanderTheme(audioCtx);
+  const buffer=await themeBuffer;
+  if(!s.music||document.hidden||themeTrack||audioCtx.state!=='running')return;
+  const ctx=audioCtx,source=ctx.createBufferSource(),level=ctx.createGain(),t=ctx.currentTime;
+  source.buffer=buffer;source.loop=true;
+  level.gain.setValueAtTime(0,t);level.gain.setTargetAtTime(.71,t,.036);
+  source.connect(level).connect(ctx.destination);
+  source.onended=()=>{source.disconnect();level.disconnect()};
+  source.start(t,themeOffset);
+  themeTrack={source,level,origin:t-themeOffset};musicStatus()
+ }catch{themeBuffer=null;musicError()}
+}
+function activateMusic(){
+ if(!s.music||document.hidden)return;
+ try{
+  audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+  musicActivated=true;
+  if(audioCtx.state==='running')startTheme();
+  else audioCtx.resume().then(startTheme).catch(()=>{if(s.music&&!document.hidden)musicError()})
+ }catch{musicError()}
+}
+function toggleMusic(){
+ s.music=!s.music;save();
+ if(s.music)activateMusic();else stopTheme();
+ musicStatus();
+ if(!mode)toast(s.music?'背景音乐已开启 · 橘子坡的午后':'背景音乐已关闭',1550)
+}
+function enableSavedMusic(e){
+ if(!s.music||!e.isTrusted||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target.closest?.('#music,#musicSetting')&&(e.type!=='keydown'||e.key===' '||e.key==='Enter'))return;
+ if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
+ if(!musicActivated||audioCtx?.state!=='running')activateMusic()
+}
+for(const event of ['keydown','pointerdown','pointerup','click'])window.addEventListener(event,enableSavedMusic,true);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)stopTheme();else startTheme()
+});
+window.addEventListener('pagehide',stopTheme);
+window.addEventListener('pageshow',()=>startTheme());
+bind('music',e=>{toggleMusic();if(e.detail)$('music').blur()});
+musicStatus();
 
 })()
 </script></body></html>
